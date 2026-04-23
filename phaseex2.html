@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Winden - Save Money and Time</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Importing both Space Grotesk for headings and Inter for body -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Global Body Font */
+        body { 
+            font-family: 'Inter', sans-serif;
+            background-color: #F9FAFB; 
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: render;
+        }
+        
+        /* Heading Font Transformation */
+        h2, h3, .heading-font {
+            font-family: 'Space Grotesk', sans-serif !important;
+        }
+        
+        .text-gradient-primary {
+            background: linear-gradient(135deg, #8B5CF6 0%, #6366F1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .card-gradient-bg {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 1) 0%, rgba(243, 244, 246, 1) 100%);
+        }
+
+        /* Animation: Fade Up Entry */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 600ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Animation: Hover Glow */
+        .card-hover {
+            transition: all 300ms ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+            border-color: rgba(139, 92, 246, 0.3);
+        }
+
+        /* Micro-animation for AI Chips */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+            100% { transform: translateY(0px); }
+        }
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="text-slate-900">
+
+    <!-- Section Container -->
+    <section class="max-w-[1200px] mx-auto px-6 py-[120px]">
+        
+        <!-- Header -->
+        <div class="text-center mb-16 reveal">
+            <span class="heading-font text-[12px] font-semibold tracking-[1.2px] uppercase text-gradient-primary block mb-4">
+                Smart Automation
+            </span>
+            <h2 class="text-[42px] font-semibold leading-[1.2] tracking-[-0.5px] mb-6">
+                Save money and time
+            </h2>
+            <p class="text-[16px] text-gray-500 max-w-[620px] mx-auto leading-[1.6]">
+                Running a business is hard — streamline expenses, automate spending, and capture savings automatically.
+            </p>
+        </div>
+
+        <!-- Feature Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <!-- Card 1: Smart Spend Controls -->
+            <div class="reveal card-hover card-gradient-bg p-7 rounded-[18px] border border-white/50 shadow-sm">
+                <div class="flex justify-between items-start mb-8">
+                    <div>
+                        <h3 class="text-lg font-semibold mb-1">Smart Spend Controls</h3>
+                        <p class="text-sm text-gray-500">AI-powered budget ceilings</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-[10px] font-bold text-gray-400 uppercase">Auto-Pilot</span>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" checked class="sr-only peer">
+                            <div class="w-9 h-5 bg-gray-200 peer-focus:outline-none rounded-full peer checked:bg-indigo-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-full"></div>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="bg-white/60 p-4 rounded-xl border border-gray-100">
+                        <div class="flex justify-between text-xs mb-3 font-medium">
+                            <span>Marketing Budget</span>
+                            <span class="text-indigo-600">$4,200 / $5,000</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2 mb-4">
+                            <div class="bg-indigo-500 h-2 rounded-full" style="width: 84%"></div>
+                        </div>
+                        <input type="range" class="w-full h-1.5 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+                    </div>
+                    <div class="flex gap-2">
+                        <span class="px-3 py-1 bg-indigo-50 text-indigo-600 text-[10px] font-semibold rounded-full border border-indigo-100">SaaS</span>
+                        <span class="px-3 py-1 bg-gray-100 text-gray-500 text-[10px] font-semibold rounded-full border border-gray-200">Cloud</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Multi-Vendor Savings -->
+            <div class="reveal card-hover card-gradient-bg p-7 rounded-[18px] border border-white/50 shadow-sm" style="transition-delay: 100ms;">
+                <div class="mb-8">
+                    <h3 class="text-lg font-semibold mb-1">Multi-Vendor Savings</h3>
+                    <p class="text-sm text-gray-500">Automated price optimization</p>
+                </div>
+                
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between p-3 bg-white/40 rounded-lg border border-gray-100">
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 bg-gray-800 rounded-full flex items-center justify-center text-white text-[10px] font-bold">A</div>
+                            <span class="text-sm font-medium">AWS Cloud</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-xs text-gray-400 line-through">$1,200</span>
+                            <span class="text-sm font-semibold">$980</span>
+                            <span class="px-2 py-0.5 bg-green-100 text-green-600 text-[10px] font-bold rounded-full">-18%</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-white/40 rounded-lg border border-gray-100">
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 bg-blue-600 rounded-full flex items-center justify-center text-white text-[10px] font-bold">G</div>
+                            <span class="text-sm font-medium">Google Workspace</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-xs text-gray-400 line-through">$450</span>
+                            <span class="text-sm font-semibold">$390</span>
+                            <span class="px-2 py-0.5 bg-green-100 text-green-600 text-[10px] font-bold rounded-full">-13%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Winden Scout -->
+            <div class="reveal card-hover card-gradient-bg p-7 rounded-[18px] border border-white/50 shadow-sm" style="transition-delay: 200ms;">
+                <div class="flex justify-between items-center mb-8">
+                    <div>
+                        <h3 class="text-lg font-semibold mb-1">Winden Scout</h3>
+                        <p class="text-sm text-gray-500">AI-driven discovery</p>
+                    </div>
+                    <span class="px-3 py-1 bg-gradient-to-r from-purple-600 to-indigo-600 text-white text-[10px] font-bold rounded-full uppercase tracking-wider">
+                        AI Powered
+                    </span>
+                </div>
+
+                <div class="space-y-3 mb-6">
+                    <div class="p-4 bg-white rounded-xl border border-gray-100 shadow-sm flex justify-between items-center">
+                        <div>
+                            <p class="text-xs font-semibold">Alternative Vendor Found</p>
+                            <p class="text-[10px] text-gray-400">Confidence Score: <span class="text-green-500 font-bold">98%</span></p>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs text-green-600 font-bold">Save $120/mo</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="w-full py-3 bg-indigo-600 text-white text-sm font-semibold rounded-xl hover:bg-indigo-700 transition-colors">
+                    Explore Savings
+                </button>
+            </div>
+
+            <!-- Card 4: Automated Expense Intelligence -->
+            <div class="reveal card-hover card-gradient-bg p-7 rounded-[18px] border border-white/50 shadow-sm" style="transition-delay: 300ms;">
+                <div class="mb-8">
+                    <h3 class="text-lg font-semibold mb-1">Expense Intelligence</h3>
+                    <p class="text-sm text-gray-500">Auto-categorization engine</p>
+                </div>
+
+                <div class="relative h-40 flex items-center justify-center overflow-hidden">
+                    <div class="absolute float-animation p-2 bg-white border border-gray-100 rounded-full text-[10px] font-semibold shadow-sm" style="top: 20%; left: 10%; animation-delay: 0s;">#Software</div>
+                    <div class="absolute float-animation p-2 bg-white border border-gray-100 rounded-full text-[10px] font-semibold shadow-sm" style="top: 40%; right: 15%; animation-delay: 0.5s;">#Travel</div>
+                    <div class="absolute float-animation p-2 bg-white border border-gray-100 rounded-full text-[10px] font-semibold shadow-sm" style="bottom: 20%; left: 25%; animation-delay: 1s;">#Marketing</div>
+                    <div class="absolute float-animation p-2 bg-white border border-gray-100 rounded-full text-[10px] font-semibold shadow-sm" style="top: 10%; right: 30%; animation-delay: 1.5s;">#SaaS</div>
+                    <div class="absolute float-animation p-2 bg-white border border-gray-100 rounded-full text-[10px] font-semibold shadow-sm" style="bottom: 30%; right: 10%; animation-delay: 0.2s;">#Operations</div>
+                    <div class="w-12 h-12 bg-gradient-to-tr from-purple-600 to-blue-500 rounded-full animate-pulse shadow-lg shadow-indigo-200 z-10"></div>
+                </div>
+                <div class="text-center mt-4">
+                    <p class="text-xs text-gray-400">AI is automatically classifying your transactions...</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <script>
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach((el) => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
+```

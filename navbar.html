@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Winden Hero | Phase 2</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-dark': '#0a0a1a',
+                        'accent': '#7c3aed',
+                        'accent-glow': '#a855f7',
+                        'text-secondary': '#9ca3af',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Space Grotesk', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'accent-gradient': 'linear-gradient(135deg, #7c3aed 0%, #a855f7 100%)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Aurora/Glow Effects */
+        .aurora-blur {
+            filter: blur(120px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Glassmorphism Mockup */
+        .glass-dashboard {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        .delay-1 { animation-delay: 1s; }
+        .delay-2 { animation-delay: 2s; }
+
+        /* 3D Card Perspective */
+        .card-perspective {
+            perspective: 1000px;
+        }
+        .card-3d {
+            transform: rotateY(-15deg) rotateX(10deg);
+            box-shadow: -20px 20px 50px rgba(0,0,0,0.5);
+            transition: transform 0.5s ease;
+        }
+        .card-3d:hover {
+            transform: rotateY(-5deg) rotateX(5deg);
+        }
+    </style>
+</head>
+<body class="bg-primary-dark font-sans text-white antialiased overflow-x-hidden">
+
+    <section class="relative pt-32 md:pt-48 pb-24 md:pb-32 px-6 overflow-hidden min-h-screen flex flex-col items-center">
+        
+        <div class="absolute top-[-10%] left-[10%] w-[500px] h-[500px] bg-accent/20 rounded-full aurora-blur"></div>
+        <div class="absolute top-[20%] right-[-5%] w-[600px] h-[600px] bg-accent-glow/10 rounded-full aurora-blur"></div>
+        
+        <div class="relative z-10 max-w-[1200px] mx-auto text-center">
+            
+            <div class="max-w-4xl mx-auto mb-12">
+                <h1 class="text-5xl md:text-8xl font-bold font-heading leading-[1.1] mb-8 tracking-tight">
+                    More cash back <br/> for your business
+                </h1>
+                <p class="text-lg md:text-2xl text-text-secondary max-w-2xl mx-auto font-medium">
+                    The only credit card that pays for itself with AI-powered savings and unlimited rewards.
+                </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-20">
+                <button aria-label="Get Started" class="w-full sm:w-auto px-10 py-4 rounded-full bg-accent hover:bg-accent-gradient font-bold text-lg transition-all duration-300 transform hover:scale-105 hover:shadow-2xl hover:shadow-accent/40 active:scale-95">
+                    Get Started
+                </button>
+                <button aria-label="Learn More" class="w-full sm:w-auto px-10 py-4 rounded-full border-2 border-white/20 hover:bg-white/5 font-bold text-lg transition-all duration-300">
+                    Learn More
+                </button>
+            </div>
+
+            <div class="relative max-w-[1000px] mx-auto mt-12 animate-float">
+                
+                <div class="glass-dashboard rounded-[32px] p-4 md:p-8 aspect-[16/9] flex items-center justify-center relative overflow-hidden">
+                    
+                    <div class="w-full h-full opacity-40 border border-white/5 rounded-2xl bg-white/5 grid grid-cols-12 gap-4 p-6">
+                        <div class="col-span-3 space-y-4">
+                            <div class="h-4 bg-white/10 rounded w-3/4"></div>
+                            <div class="h-4 bg-white/10 rounded w-1/2"></div>
+                            <div class="h-32 bg-white/10 rounded mt-8"></div>
+                        </div>
+                        <div class="col-span-9 space-y-6">
+                            <div class="flex justify-between">
+                                <div class="h-8 bg-white/10 rounded w-1/3"></div>
+                                <div class="h-8 bg-white/10 rounded w-1/4"></div>
+                            </div>
+                            <div class="h-full bg-white/5 rounded-xl"></div>
+                        </div>
+                    </div>
+
+                    <div class="absolute inset-0 flex items-center justify-center card-perspective">
+                        <div class="card-3d w-[320px] md:w-[420px] aspect-[1.58/1] rounded-2xl bg-gradient-to-br from-[#1e1e2e] to-[#0a0a1a] border border-white/20 p-8 flex flex-col justify-between overflow-hidden relative">
+                            <div class="flex justify-between items-start">
+                                <div class="w-12 h-10 bg-yellow-500/20 rounded-md border border-yellow-500/30"></div>
+                                <span class="font-heading font-bold text-2xl italic opacity-80">WINDEN</span>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="text-xl md:text-2xl tracking-[0.2em] font-mono opacity-90">•••• •••• •••• 2940</div>
+                                <div class="flex justify-between items-end">
+                                    <span class="text-sm tracking-widest uppercase opacity-60">Ahmed S.</span>
+                                    <div class="flex -space-x-2">
+                                        <div class="w-8 h-8 rounded-full bg-red-500/80"></div>
+                                        <div class="w-8 h-8 rounded-full bg-orange-500/80"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-accent/20 blur-3xl rounded-full"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="absolute -top-10 -right-6 md:right-0 glass-dashboard p-4 rounded-2xl animate-float delay-1 shadow-2xl">
+                    <p class="text-xs text-text-secondary font-bold uppercase tracking-widest mb-1">Balance</p>
+                    <p class="text-2xl font-bold font-heading text-white">$3,405.20</p>
+                </div>
+
+                <div class="absolute -bottom-6 -left-6 md:left-4 glass-dashboard p-4 rounded-2xl animate-float delay-2 shadow-2xl flex items-center gap-4">
+                    <div class="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center text-green-400">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-xs text-text-secondary font-bold uppercase tracking-widest">Rewards</p>
+                        <p class="text-lg font-bold text-white">+2.5% Today</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-24 flex flex-wrap justify-center items-center gap-8 opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
+                <a href="#" aria-label="Download on App Store" class="hover:scale-105 transition-transform">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" alt="App Store" class="h-10">
+                </a>
+                <a href="#" aria-label="Get it on Google Play" class="hover:scale-105 transition-transform">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play" class="h-10">
+                </a>
+            </div>
+        </div>
+    </section>
+<section id="save-money-time" aria-labelledby="save-money-time-title" class="bg-[#f8f8fc] text-slate-900 font-sans relative overflow-hidden">
+      
+      <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 -top-40 -z-10 transform-gpu overflow-hidden blur-3xl sm:-top-80">
+        <div class="relative left-[calc(50%-11rem)] aspect-[1155/678] w-[36.125rem] -translate-x-1/2 rotate-[30deg] bg-gradient-to-tr from-[#7c3aed] to-[#a855f7] opacity-10 sm:left-[calc(50%-30rem)] sm:w-[72.1875rem]" style="clip-path: polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)"></div>
+      </div>
+
+      <div class="mx-auto max-w-[1200px] px-6 py-24 sm:py-28 lg:px-8 lg:py-32 relative z-10">
+        
+        <div class="text-center">
+          <p class="text-xs font-semibold tracking-[0.28em] uppercase text-violet-700/80">Save Money and Time</p>
+          <h2 id="save-money-time-title" class="mt-4 text-3xl sm:text-4xl lg:text-5xl font-semibold font-heading tracking-tight text-slate-900">
+            Focus on growth. We handle the rest.
+          </h2>
+          <p class="mt-4 max-w-2xl mx-auto text-base sm:text-lg text-slate-600">
+            Streamline your financial operations with intelligent automation, granular control, and rewards that actually impact your bottom line.
+          </p>
+        </div>
+
+        <div id="featuresGrid" class="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <noscript>
+            <article class="group flex flex-col h-full rounded-3xl border border-slate-200 bg-white p-6 md:p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-violet-300/50 focus-within:ring-2 focus-within:ring-violet-500/30">
+              <div class="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-600/10 text-violet-700 ring-1 ring-inset ring-violet-600/15">
+                <svg class="h-6 w-6" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941" />
+                </svg>
+              </div>
+              <h3 class="text-xl font-semibold text-slate-900 font-heading">Maximize Your Margins</h3>
+              <p class="mt-3 text-base text-slate-600 flex-grow">Earn unlimited, flat-rate cash back on all operational spend with no category restrictions or hidden caps.</p>
+              <div class="mt-6 pt-6 border-t border-slate-100">
+                <p class="text-xs font-medium text-slate-500">Credible yields for modern finance</p>
+              </div>
+            </article>
+            <article class="group flex flex-col h-full rounded-3xl border border-slate-200 bg-white p-6 md:p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-violet-300/50 focus-within:ring-2 focus-within:ring-violet-500/30">
+              <div class="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-600/10 text-violet-700 ring-1 ring-inset ring-violet-600/15">
+                <svg class="h-6 w-6" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z" />
+                </svg>
+              </div>
+              <h3 class="text-xl font-semibold text-slate-900 font-heading">Granular Spend Control</h3>
+              <p class="mt-3 text-base text-slate-600 flex-grow">Issue specific virtual cards for vendors or teams with hard limits that auto-enforce your budgets instantly.</p>
+              <div class="mt-6 pt-6 border-t border-slate-100">
+                <p class="text-xs font-medium text-slate-500">Built for strict budget enforcement</p>
+              </div>
+            </article>
+            <article class="group flex flex-col h-full rounded-3xl border border-slate-200 bg-white p-6 md:p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-violet-300/50 focus-within:ring-2 focus-within:ring-violet-500/30">
+              <div class="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-600/10 text-violet-700 ring-1 ring-inset ring-violet-600/15">
+                <svg class="h-6 w-6" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" />
+                </svg>
+              </div>
+              <h3 class="text-xl font-semibold text-slate-900 font-heading">Automated Reconciliation</h3>
+              <p class="mt-3 text-base text-slate-600 flex-grow">AI instantly matches receipts to transactions and syncs categorized data directly to your accounting software.</p>
+              <div class="mt-6 pt-6 border-t border-slate-100">
+                <p class="text-xs font-medium text-slate-500">Zero manual data entry required</p>
+              </div>
+            </article>
+          </noscript>
+        </div>
+
+        <div class="mt-16 lg:mt-24 rounded-[2rem] border border-slate-200 bg-white/80 p-8 sm:p-10 shadow-sm backdrop-blur-md relative overflow-hidden">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-6 mb-8">
+            <div class="flex items-center gap-4">
+              <h3 class="text-2xl font-bold font-heading text-slate-900">Winden Scout™</h3>
+              <span class="inline-flex items-center rounded-full bg-violet-50 px-2.5 py-1 text-xs font-semibold text-violet-700 ring-1 ring-inset ring-violet-600/20">
+                <svg class="mr-1.5 h-3.5 w-3.5 text-violet-600" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+                </svg>
+                Powered by Scout
+              </span>
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-5 gap-12 items-center">
+            <div class="lg:col-span-3">
+              <p class="text-lg text-slate-600 mb-6">
+                Meet your automated financial analyst. Scout continuously monitors your company's spending patterns to identify savings opportunities before they drain your budget.
+              </p>
+              
+              <ul id="scoutBullets" class="space-y-4 text-slate-700">
+                <noscript>
+                  <li class="flex items-start gap-3">
+                    <div class="mt-1 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+                      <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                    </div>
+                    <span>Identifies redundant SaaS subscriptions instantly.</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <div class="mt-1 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+                      <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                    </div>
+                    <span>Flags unusual vendor pricing changes.</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <div class="mt-1 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+                      <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                    </div>
+                    <span>Recommends optimized payment schedules to preserve cash.</span>
+                  </li>
+                </noscript>
+              </ul>
+            </div>
+
+            <div class="lg:col-span-2 relative">
+              <div aria-hidden="true" class="absolute -inset-4 bg-gradient-to-tr from-violet-100 to-white rounded-[2rem] opacity-50 blur-lg -z-10"></div>
+              <div class="rounded-2xl border border-slate-100 bg-white p-5 shadow-lg shadow-slate-200/50">
+                <div class="flex items-center justify-between mb-4 border-b border-slate-50 pb-4">
+                  <span class="text-sm font-semibold text-slate-900">Recent Insights</span>
+                  <span class="h-2 w-2 rounded-full bg-violet-500 animate-pulse"></span>
+                </div>
+                
+                <div class="space-y-3">
+                  <div class="flex items-start gap-3 rounded-xl bg-slate-50 p-3 border border-slate-100/50">
+                    <div class="mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-amber-100 text-amber-600">
+                      <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+                    </div>
+                    <div>
+                      <p class="text-sm font-medium text-slate-900">Duplicate Subscription</p>
+                      <p class="text-xs text-slate-500 mt-0.5">Two active Adobe CC plans detected.</p>
+                      <p class="text-xs font-semibold text-violet-600 mt-1.5">Action: Consolidate to save $54/mo</p>
+                    </div>
+                  </div>
+                  
+                  <div class="flex items-start gap-3 rounded-xl bg-slate-50 p-3 border border-slate-100/50">
+                    <div class="mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+                      <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+                    </div>
+                    <div>
+                      <p class="text-sm font-medium text-slate-900">Vendor Optimization</p>
+                      <p class="text-xs text-slate-500 mt-0.5">AWS spend increased by 14% this month.</p>
+                      <p class="text-xs font-semibold text-violet-600 mt-1.5">Action: Review usage metrics</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const elements = document.querySelectorAll('.animate-float');
+            // Adding a small stagger effect on load
+            elements.forEach((el, index) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                setTimeout(() => {
+                    el.style.transition = 'all 1s ease-out';
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, 200 * index);
+            });
+        });
+        document.addEventListener('DOMContentLoaded', () => {
+  // --- Data Definition ---
+  const features = [
+    {
+      title: "Maximize Your Margins",
+      description: "Earn unlimited, flat-rate cash back on all operational spend with no category restrictions or hidden caps.",
+      detail: "Credible yields for modern finance",
+      icon: `<svg class="h-6 w-6" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941" /></svg>`
+    },
+    {
+      title: "Granular Spend Control",
+      description: "Issue specific virtual cards for vendors or teams with hard limits that auto-enforce your budgets instantly.",
+      detail: "Built for strict budget enforcement",
+      icon: `<svg class="h-6 w-6" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z" /></svg>`
+    },
+    {
+      title: "Automated Reconciliation",
+      description: "AI instantly matches receipts to transactions and syncs categorized data directly to your accounting software.",
+      detail: "Zero manual data entry required",
+      icon: `<svg class="h-6 w-6" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" /></svg>`
+    }
+  ];
+
+  const scoutBulletPoints = [
+    "Identifies redundant SaaS subscriptions instantly.",
+    "Flags unusual vendor pricing changes.",
+    "Recommends optimized payment schedules to preserve cash."
+  ];
+
+  // --- Render Features Grid ---
+  const featuresGrid = document.getElementById('featuresGrid');
+  if (featuresGrid) {
+    // Clear noscript fallback for modern browsers
+    featuresGrid.innerHTML = '';
+    
+    features.forEach((feature) => {
+      const article = document.createElement('article');
+      article.className = "group flex flex-col h-full rounded-3xl border border-slate-200 bg-white p-6 md:p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-violet-300/50 focus-within:ring-2 focus-within:ring-violet-500/30 cursor-default";
+      
+      article.innerHTML = `
+        <div class="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-600/10 text-violet-700 ring-1 ring-inset ring-violet-600/15">
+          ${feature.icon}
+        </div>
+        <h3 class="text-xl font-semibold text-slate-900 font-heading">${feature.title}</h3>
+        <p class="mt-3 text-base text-slate-600 flex-grow">${feature.description}</p>
+        <div class="mt-6 pt-6 border-t border-slate-100">
+          <p class="text-xs font-medium text-slate-500">${feature.detail}</p>
+        </div>
+      `;
+      featuresGrid.appendChild(article);
+    });
+  }
+
+  // --- Render Scout Bullets ---
+  const scoutBulletsContainer = document.getElementById('scoutBullets');
+  if (scoutBulletsContainer) {
+    scoutBulletsContainer.innerHTML = ''; // clear noscript
+    
+    scoutBulletPoints.forEach((point) => {
+      const li = document.createElement('li');
+      li.className = "flex items-start gap-3";
+      
+      li.innerHTML = `
+        <div class="mt-1 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+          <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+        </div>
+        <span>${point}</span>
+      `;
+      scoutBulletsContainer.appendChild(li);
+    });
+  }
+});
+document.addEventListener('DOMContentLoaded', () => {
+            // --- Data Definition ---
+            const features = [
+                {
+                    title: "Maximize Your Margins",
+                    description: "Earn unlimited, flat-rate cash back on all operational spend with no category restrictions or hidden caps.",
+                    detail: "Credible yields for modern finance",
+                    icon: `<svg class="h-6 w-6" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941" /></svg>`
+                },
+                {
+                    title: "Granular Spend Control",
+                    description: "Issue specific virtual cards for vendors or teams with hard limits that auto-enforce your budgets instantly.",
+                    detail: "Built for strict budget enforcement",
+                    icon: `<svg class="h-6 w-6" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z" /></svg>`
+                },
+                {
+                    title: "Automated Reconciliation",
+                    description: "AI instantly matches receipts to transactions and syncs categorized data directly to your accounting software.",
+                    detail: "Zero manual data entry required",
+                    icon: `<svg class="h-6 w-6" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" /></svg>`
+                }
+            ];
+
+            const scoutBulletPoints = [
+                "Identifies redundant SaaS subscriptions instantly.",
+                "Flags unusual vendor pricing changes.",
+                "Recommends optimized payment schedules to preserve cash."
+            ];
+
+            // --- Render Features Grid ---
+            const featuresGrid = document.getElementById('featuresGrid');
+            if (featuresGrid) {
+                // Clear noscript fallback for modern browsers
+                featuresGrid.innerHTML = '';
+                
+                features.forEach((feature) => {
+                    const article = document.createElement('article');
+                    article.className = "group flex flex-col h-full rounded-3xl border border-slate-200 bg-white p-6 md:p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-violet-300/50 focus-within:ring-2 focus-within:ring-violet-500/30 cursor-default";
+                    
+                    article.innerHTML = `
+                        <div class="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-600/10 text-violet-700 ring-1 ring-inset ring-violet-600/15">
+                            ${feature.icon}
+                        </div>
+                        <h3 class="text-xl font-semibold text-slate-900 font-heading">${feature.title}</h3>
+                        <p class="mt-3 text-base text-slate-600 flex-grow">${feature.description}</p>
+                        <div class="mt-6 pt-6 border-t border-slate-100">
+                            <p class="text-xs font-medium text-slate-500">${feature.detail}</p>
+                        </div>
+                    `;
+                    featuresGrid.appendChild(article);
+                });
+            }
+
+            // --- Render Scout Bullets ---
+            const scoutBulletsContainer = document.getElementById('scoutBullets');
+            if (scoutBulletsContainer) {
+                scoutBulletsContainer.innerHTML = ''; // clear noscript
+                
+                scoutBulletPoints.forEach((point) => {
+                    const li = document.createElement('li');
+                    li.className = "flex items-start gap-3";
+                    
+                    li.innerHTML = `
+                        <div class="mt-1 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+                            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                        </div>
+                        <span>${point}</span>
+                    `;
+                    scoutBulletsContainer.appendChild(li);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Winden | Foundation Phase</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'bg-dark': '#0a0a1a',
+                        'accent': '#7c3aed',
+                        'accent-glow': '#a855f7',
+                        'text-secondary': '#9ca3af',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Space Grotesk', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Specific Frosted Glass Implementation */
+        .glass-nav {
+            /* Primary BG (dark) #0a0a1a with 75% opacity */
+            background: rgba(10, 10, 26, 0.75);
+            /* Standard 10px blur for glassmorphism effect */
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Prevent layout shift when navbar heights change */
+        .nav-transition {
+            transition: background 0.4s ease, height 0.4s ease, border 0.4s ease;
+        }
+
+        /* Hover effect for links */
+        .nav-item {
+            position: relative;
+        }
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #7c3aed;
+            transition: width 0.3s ease;
+        }
+        .nav-item:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-bg-dark font-sans text-white antialiased">
+
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 nav-transition h-24 flex items-center">
+        <div class="max-w-[1200px] mx-auto px-6 w-full flex items-center justify-between">
+            
+            <a href="#" class="flex items-center gap-2.5 outline-none group" aria-label="Winden Home">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-accent to-accent-glow flex items-center justify-center shadow-lg shadow-accent/20">
+                    <span class="text-white font-bold text-xl font-heading">W</span>
+                </div>
+                <span class="text-white font-bold text-2xl font-heading tracking-tight">Winden</span>
+            </a>
+
+            <ul class="hidden md:flex items-center gap-10">
+                <li><a href="#features" class="nav-item text-text-secondary hover:text-white transition-colors text-sm font-medium">Features</a></li>
+                <li><a href="#pricing" class="nav-item text-text-secondary hover:text-white transition-colors text-sm font-medium">Pricing</a></li>
+                <li><a href="#support" class="nav-item text-text-secondary hover:text-white transition-colors text-sm font-medium">Support</a></li>
+            </ul>
+
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#login" class="text-white text-sm font-medium hover:text-text-secondary transition-colors">Login</a>
+                <button class="bg-accent hover:bg-gradient-to-r hover:from-accent hover:to-accent-glow text-white px-7 py-3 rounded-full text-sm font-semibold transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-md hover:shadow-accent/40">
+                    Get Started
+                </button>
+            </div>
+
+            <button id="mobile-toggle" class="md:hidden text-white p-2 focus:outline-none" aria-label="Toggle Menu">
+                <svg id="toggle-icon" xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="fixed inset-0 bg-bg-dark/98 z-40 hidden flex-col items-center justify-center p-8 transition-opacity duration-300">
+        <div class="flex flex-col gap-10 text-center">
+            <a href="#features" class="text-3xl font-heading font-bold text-white mobile-link">Features</a>
+            <a href="#pricing" class="text-3xl font-heading font-bold text-white mobile-link">Pricing</a>
+            <a href="#support" class="text-3xl font-heading font-bold text-white mobile-link">Support</a>
+            <div class="h-px bg-white/10 w-full"></div>
+            <a href="#login" class="text-xl text-text-secondary mobile-link">Login</a>
+            <button class="bg-accent text-white px-10 py-4 rounded-full text-lg font-bold shadow-xl shadow-accent/20">
+                Get Started
+            </button>
+        </div>
+    </div>
+
+    <main class="relative pt-40 min-h-[200vh]">
+        <div class="absolute top-[-10%] left-1/2 -translate-x-1/2 w-full h-[800px] bg-accent/5 blur-[120px] rounded-full pointer-events-none"></div>
+        
+        <div class="max-w-[1200px] mx-auto px-6 text-center">
+            <h1 class="text-6xl md:text-8xl font-bold font-heading mb-8">
+                Frosted Glass <span class="text-accent">Active</span>
+            </h1>
+            <p class="text-xl text-text-secondary max-w-2xl mx-auto">
+                Scroll down to see the navbar background adapt with a 10px blur and 75% opacity.
+            </p>
+        </div>
+    </main>
+
+    <script>
+        const nav = document.getElementById('navbar');
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const toggleIcon = document.getElementById('toggle-icon');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        // Scroll Logic: Sticky behavior & Glassmorphism transition
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 30) {
+                nav.classList.add('glass-nav');
+                nav.classList.remove('h-24');
+                nav.classList.add('h-20'); // Slightly more compact when scrolling
+            } else {
+                nav.classList.remove('glass-nav');
+                nav.classList.remove('h-20');
+                nav.classList.add('h-24'); // Original height at the top
+            }
+        });
+
+        // Mobile Menu Interaction
+        function toggleState() {
+            const isOpen = !mobileMenu.classList.contains('hidden');
+            if (isOpen) {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+                toggleIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />';
+                document.body.style.overflow = 'auto';
+            } else {
+                mobileMenu.classList.remove('hidden');
+                mobileMenu.classList.add('flex');
+                toggleIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />';
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        mobileToggle.addEventListener('click', toggleState);
+        mobileLinks.forEach(link => link.addEventListener('click', toggleState));
+    </script>
+</body>
+</html>
